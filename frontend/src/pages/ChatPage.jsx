@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom';
-import { CircleAlert, ImagePlus, SendHorizontal, X } from 'lucide-react';
-import TextareaAutosize from 'react-textarea-autosize';
-import TypingLoader from '../components/TypingLoader';
+import { CircleAlert, X } from 'lucide-react';
+import AgentState from '../components/AgentState';
+import Composer from '../components/Composer';
 import MessageBubble from '../components/MessageBubble';
-import BrandMark from '../components/BrandMark';
 import api, { errorMessage } from '../services/api';
 
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -173,36 +172,40 @@ export default function ChatPage() {
 
   if (status === 'loading') {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 text-muted">
-        <BrandMark size={48} className="animate-bob" />
-        <p className="font-mono text-xs">loading chat...</p>
+      <div className="flex h-full flex-col items-center justify-center gap-2">
+        <AgentState status="thinking" size="md" />
+        <p className="text-sm text-muted">Loading chat...</p>
       </div>
     );
   }
 
   if (status === 'missing' || status === 'error') {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-ink/80 dark:text-paper/80">
+      <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
+        <AgentState status="error" size="lg" />
+        <p className="max-w-sm text-muted">
           {status === 'missing' ? "This chat doesn't exist or was deleted." : error}
         </p>
-        <Link to="/" className="sticker rounded-xl border-2 border-ink bg-haldi px-4 py-2 font-display text-sm font-bold text-ink">
+        <Link
+          to="/"
+          className="rounded-full border border-paper-3 px-4 py-2 text-sm font-medium transition hover:bg-paper-2 dark:border-ink-4 dark:hover:bg-ink-3"
+        >
           Back to home
         </Link>
       </div>
     );
   }
 
-  const canSend = !isSending && (input.trim() || file);
+  const canSend = Boolean(!isSending && (input.trim() || file));
 
   return (
     <div className="flex h-full flex-col">
       <div className="custom-scroll flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
+        <div className="mx-auto max-w-3xl space-y-8 px-4 py-6">
           {messages.length === 0 && !isSending && (
-            <div className="pt-16 text-center">
-              <BrandMark size={56} className="mx-auto animate-bob" />
-              <p className="mt-5 font-display text-xl font-bold">Bolo, kya poochna hai?</p>
+            <div className="flex flex-col items-center pt-12 text-center">
+              <AgentState status="idle" size="lg" />
+              <p className="mt-2 text-2xl font-semibold tracking-tight">Bolo, kya poochna hai?</p>
               <p className="mt-1.5 text-sm text-muted">Type a message below, or attach an image and ask about it.</p>
             </div>
           )}
@@ -212,16 +215,9 @@ export default function ChatPage() {
           ))}
 
           {isSending && (
-            <div className="flex items-start gap-3">
-              <BrandMark size={34} />
-              <div className="rounded-2xl rounded-tl-md border-2 border-paper-3 bg-paper-2 px-3 py-1.5 dark:border-ink-4 dark:bg-ink-2">
-                <TypingLoader />
-              </div>
-              {isSlow && (
-                <p className="self-center font-mono text-xs text-muted" role="status">
-                  Gemini is slow right now, still waiting...
-                </p>
-              )}
+            <div className="flex items-center gap-3" role="status">
+              <AgentState status={isSlow ? 'working' : 'thinking'} size="sm" />
+              <p className="shimmer animate-shimmer text-sm font-medium">{isSlow ? 'Gemini is slow right now, still waiting...' : 'Thinking...'}</p>
             </div>
           )}
           <div ref={endRef} />
@@ -233,76 +229,33 @@ export default function ChatPage() {
           {error && (
             <div
               role="alert"
-              className="mb-2 flex items-start gap-2 rounded-xl border-2 border-chili/50 bg-chili/10 px-3 py-2 text-sm"
+              className="mb-2 flex items-start gap-2 rounded-2xl border border-chili/40 bg-chili/10 px-3.5 py-2.5 text-sm"
             >
               <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-chili" aria-hidden="true" />
               <span className="flex-1">{error}</span>
-              <button onClick={() => setError('')} aria-label="Dismiss error">
+              <button onClick={() => setError('')} aria-label="Dismiss error" className="rounded-full p-0.5 hover:bg-chili/15">
                 <X className="h-4 w-4" />
               </button>
             </div>
           )}
 
-          {filePreview && (
-            <div className="mb-2 inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-paper-2 p-1.5 pr-2 dark:border-ink-4 dark:bg-ink-2">
-              <img src={filePreview} alt="" className="h-12 w-12 rounded-lg object-cover" />
-              <span className="max-w-[12rem] truncate font-mono text-xs">{file.name}</span>
-              <button
-                onClick={clearFile}
-                className="rounded p-1 text-muted hover:bg-paper-3 hover:text-ink dark:hover:bg-ink-4 dark:hover:text-paper"
-                aria-label="Remove image"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-
-          <form
+          <Composer
+            value={input}
+            onChange={setInput}
             onSubmit={handleSubmit}
-            className="sticker flex items-end gap-2 rounded-2xl border-2 border-ink bg-paper-2 p-2 transition focus-within:-translate-y-0.5 dark:border-ink-4 dark:bg-ink-2 dark:focus-within:border-haldi"
-          >
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="rounded-xl p-2 text-muted transition hover:bg-paper-3 hover:text-ink dark:hover:bg-ink-4 dark:hover:text-paper"
-              aria-label="Attach an image"
-              title="Attach an image"
-            >
-              <ImagePlus size={20} />
-            </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept={ACCEPTED_IMAGES}
-              className="hidden"
-              onChange={(e) => selectFile(e.target.files?.[0])}
-            />
-            <TextareaAutosize
-              ref={textareaRef}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                  e.preventDefault();
-                  handleSubmit();
-                }
-              }}
-              placeholder="Message RGPT..."
-              minRows={1}
-              maxRows={8}
-              autoFocus
-              className="flex-1 resize-none bg-transparent px-1 py-2 outline-none placeholder:text-muted"
-            />
-            <button
-              type="submit"
-              disabled={!canSend}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-haldi text-ink transition hover:-rotate-6 disabled:cursor-not-allowed disabled:rotate-0 disabled:border-transparent disabled:bg-paper-3 disabled:text-muted dark:disabled:bg-ink-4"
-              aria-label="Send message"
-            >
-              <SendHorizontal size={18} />
-            </button>
-          </form>
-          <p className="mt-2.5 text-center font-mono text-[11px] text-muted">
+            textareaRef={textareaRef}
+            canSend={canSend}
+            autoFocus
+            attach={{
+              fileInputRef,
+              accept: ACCEPTED_IMAGES,
+              onPick: selectFile,
+              preview: filePreview,
+              fileName: file?.name,
+              onClear: clearFile,
+            }}
+          />
+          <p className="mt-2.5 text-center text-xs text-muted">
             Enter to send, Shift + Enter for a new line. RGPT can get things wrong.
           </p>
         </div>

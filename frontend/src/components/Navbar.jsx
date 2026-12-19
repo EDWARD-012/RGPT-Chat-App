@@ -15,7 +15,7 @@ export default function Navbar({ isSidebarOpen, setIsSidebarOpen }) {
   };
 
   return (
-    <header className="flex items-center justify-between gap-3 border-b-2 border-paper-3 bg-paper/90 px-3 py-2.5 backdrop-blur dark:border-ink-4 dark:bg-ink/85">
+    <header className="flex items-center justify-between gap-3 px-3 py-2.5">
       <div className="flex items-center gap-2">
         <SidebarToggle isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
         {!isSidebarOpen && (
@@ -27,11 +27,11 @@ export default function Navbar({ isSidebarOpen, setIsSidebarOpen }) {
       </div>
       <button
         onClick={toggleTheme}
-        className="flex items-center gap-2 rounded-full border-2 border-ink px-3 py-1.5 font-mono text-xs transition hover:bg-haldi hover:text-ink dark:border-paper/30 dark:hover:border-haldi"
+        className="flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:bg-paper-2 hover:text-ink dark:hover:bg-ink-3 dark:hover:text-paper"
         aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+        title={darkMode ? 'Light theme' : 'Dark theme'}
       >
-        {darkMode ? <Sun className="h-4 w-4 text-haldi" /> : <Moon className="h-4 w-4" />}
-        {darkMode ? 'light' : 'dark'}
+        {darkMode ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
       </button>
     </header>
   );

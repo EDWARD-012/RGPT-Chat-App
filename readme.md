@@ -80,7 +80,7 @@ When you send a message, Django loads the recent history of that chat (30 messag
 
 ## Tech stack
 
-**Frontend:** React 19, Vite 7, Tailwind CSS 4, Framer Motion, react-markdown with react-syntax-highlighter, `@react-oauth/google`, react-router and axios. Fonts are Unbounded, Bricolage Grotesque and JetBrains Mono, self-hosted through Fontsource.
+**Frontend:** React 19, Vite 7, Tailwind CSS 4, Framer Motion, react-markdown with react-syntax-highlighter, `@react-oauth/google`, react-router and axios. Fonts are Bricolage Grotesque and JetBrains Mono, self-hosted through Fontsource. The animated status blob is adapted from the MIT-licensed Agent state component by Cojeev (000h).
 
 **Backend:** Python 3.12, Django 5.2, Django REST Framework, the `google-genai` SDK, `google-auth`, `dj-database-url` and WhiteNoise.
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SendHorizontal } from 'lucide-react';
+import AgentState from './AgentState';
 import BrandMark from './BrandMark';
-import TypingLoader from './TypingLoader';
 
 // Scripted examples for the landing page, so visitors can see what RGPT does
 // before signing in. The "Who made you?" answer is the exact line from the
@@ -42,7 +42,7 @@ function usePrefersReducedMotion() {
 function withInlineCode(text) {
   return text.split('`').map((part, i) =>
     i % 2 ? (
-      <code key={i} className="rounded bg-paper/10 px-1 py-0.5 font-mono text-[0.85em] text-haldi">
+      <code key={i} className="rounded-md bg-paper/10 px-1.5 py-0.5 font-mono text-[0.85em]">
         {part}
       </code>
     ) : (
@@ -101,39 +101,35 @@ export default function DemoChat() {
 
   return (
     <div>
-      <div className="overflow-hidden rounded-2xl border-2 border-ink-4 bg-ink-2 [box-shadow:6px_6px_0_0_var(--color-haldi)]">
+      <div className="overflow-hidden rounded-3xl border border-ink-4 bg-ink-2 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.7)]">
         <div className="flex items-center gap-2 border-b border-ink-4 px-4 py-3">
-          <span className="h-3 w-3 rounded-full bg-chili" />
-          <span className="h-3 w-3 rounded-full bg-haldi" />
-          <span className="h-3 w-3 rounded-full bg-paper-4" />
-          <span className="ml-2 font-mono text-xs text-paper/50">example chat</span>
+          <span className="h-2.5 w-2.5 rounded-full bg-ink-4" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink-4" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink-4" />
+          <span className="ml-2 text-xs text-muted">Example chat</span>
         </div>
 
-        <div className="flex h-[22rem] flex-col justify-end gap-4 p-4 sm:p-5" aria-live="polite">
+        <div className="flex h-[22rem] flex-col justify-end gap-5 p-4 sm:p-5" aria-live="polite">
           {sent && (
             <div className="flex justify-end">
-              <p className="max-w-[85%] rounded-2xl rounded-tr-md bg-haldi px-4 py-2.5 text-[15px] font-medium text-ink">
-                {demo.user}
-              </p>
+              <p className="max-w-[85%] rounded-3xl bg-ink-3 px-4 py-2.5 text-[15px]">{demo.user}</p>
             </div>
           )}
 
           {phase === 'thinking' && (
-            <div className="flex items-start gap-2.5">
-              <BrandMark size={30} animated={false} />
-              <div className="rounded-2xl rounded-tl-md bg-ink-3 px-3 py-2">
-                <TypingLoader />
-              </div>
+            <div className="flex items-center gap-2.5">
+              <AgentState status="thinking" size="sm" />
+              <p className="shimmer animate-shimmer text-sm font-medium">Thinking...</p>
             </div>
           )}
 
           {(phase === 'replying' || phase === 'done') && (
             <div className="flex items-start gap-2.5">
-              <BrandMark size={30} animated={false} />
-              <div className="min-w-0 max-w-[88%] rounded-2xl rounded-tl-md bg-ink-3 px-4 py-2.5 text-[15px] leading-relaxed text-paper">
+              <BrandMark size={26} animated={false} className="mt-0.5" />
+              <div className="min-w-0 max-w-[92%] text-[15px] leading-relaxed text-paper">
                 <p>{withInlineCode(words.slice(0, shownWords).join(' '))}</p>
                 {demo.code && phase === 'done' && (
-                  <pre className="mt-3 overflow-x-auto rounded-lg border border-ink-4 bg-ink p-3 font-mono text-[12.5px] leading-relaxed text-haldi">
+                  <pre className="mt-3 overflow-x-auto rounded-2xl border border-ink-4 bg-ink p-3.5 font-mono text-[12.5px] leading-relaxed text-paper/85">
                     {demo.code}
                   </pre>
                 )}
@@ -142,25 +138,27 @@ export default function DemoChat() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 border-t border-ink-4 p-3">
-          <div className="flex h-10 flex-1 items-center rounded-xl bg-ink-3 px-3 text-sm">
-            {!sent && typed > 0 ? (
-              <span className="truncate text-paper">
-                {demo.user.slice(0, typed)}
-                <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-caret bg-haldi" />
-              </span>
-            ) : (
-              <span className="text-paper/40">Message RGPT...</span>
-            )}
+        <div className="p-3 pt-0">
+          <div className="flex items-center gap-2 rounded-full border border-ink-4 bg-ink-2 p-1.5 pl-4">
+            <div className="flex h-9 flex-1 items-center text-sm">
+              {!sent && typed > 0 ? (
+                <span className="truncate text-paper">
+                  {demo.user.slice(0, typed)}
+                  <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-caret bg-haldi" />
+                </span>
+              ) : (
+                <span className="text-muted">Message RGPT...</span>
+              )}
+            </div>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-haldi text-ink">
+              <SendHorizontal size={17} />
+            </span>
           </div>
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-haldi text-ink">
-            <SendHorizontal size={18} />
-          </span>
         </div>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="mr-1 font-mono text-xs text-paper/50">try:</span>
+        <span className="mr-1 text-sm text-muted">Try:</span>
         {demos.map((d, i) => (
           <button
             key={d.label}
@@ -169,10 +167,10 @@ export default function DemoChat() {
               setIndex(i);
               setRun((r) => r + 1);
             }}
-            className={`rounded-full border-2 px-3 py-1 font-mono text-xs transition ${
+            className={`rounded-full border px-3.5 py-1.5 text-sm transition ${
               i === index
-                ? 'border-haldi bg-haldi text-ink'
-                : 'border-ink-4 text-paper/80 hover:border-haldi hover:text-haldi'
+                ? 'border-paper bg-paper text-ink'
+                : 'border-ink-4 text-paper/70 hover:bg-ink-3 hover:text-paper'
             }`}
           >
             {d.label}

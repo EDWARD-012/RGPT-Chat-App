@@ -24,22 +24,18 @@ const features = [
   {
     title: 'Hinglish mein jawab',
     text: 'Answers in a mix of Hindi and English, the way a friend would explain it.',
-    className: 'bg-haldi text-ink -rotate-2',
   },
   {
     title: 'C++ by default',
     text: 'Highlighted code with a copy button. Ask for Python or JavaScript and it switches.',
-    className: 'bg-paper text-ink rotate-[1.5deg]',
   },
   {
     title: 'Screenshot? Bhej do',
     text: 'Attach an image of an error, a diagram or a question and ask about it.',
-    className: 'bg-chili text-ink -rotate-1',
   },
   {
     title: 'History stays',
     text: 'Chats are saved to your account. Pin, rename, search or delete them from the sidebar.',
-    className: 'bg-ink-3 text-paper rotate-2 border-haldi',
   },
 ];
 
@@ -66,24 +62,24 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="custom-scroll h-full overflow-y-auto overflow-x-hidden bg-ink text-paper">
+    <div className="dark custom-scroll h-full overflow-y-auto overflow-x-hidden bg-ink text-paper">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <a href="/login" className="group flex items-center gap-2.5" aria-label="RGPT home">
-          <BrandMark size={38} className="transition-transform duration-300 group-hover:-rotate-6" />
+          <BrandMark size={34} className="transition-transform duration-300 group-hover:-rotate-6" />
           <Wordmark className="text-xl" />
         </a>
-        <nav className="flex items-center font-mono text-xs sm:text-sm">
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-paper/70 hover:text-haldi">
+        <nav className="flex items-center text-sm">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-paper/70 transition hover:bg-ink-3 hover:text-paper">
             <Github size={15} aria-hidden="true" />
-            <span className="hidden sm:inline">source</span>
+            <span className="hidden sm:inline">Source</span>
           </a>
         </nav>
       </header>
 
       <main className="mx-auto grid max-w-6xl gap-14 px-6 pb-16 pt-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:pt-12">
         <section className="min-w-0">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-haldi">// gemini · django · react</p>
-          <h1 className="mt-5 font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
+          <p className="inline-flex rounded-full border border-ink-4 px-3 py-1 text-xs text-muted">Gemini · Django · React</p>
+          <h1 className="mt-6 text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl xl:text-7xl">
             Bug mila?
             <br />
             <span className="relative inline-block text-haldi">
@@ -91,20 +87,20 @@ export default function LoginPage() {
               <svg
                 viewBox="0 0 300 20"
                 preserveAspectRatio="none"
-                className="absolute -bottom-3 left-0 h-4 w-full text-chili"
+                className="absolute -bottom-3 left-0 h-3.5 w-full text-haldi/70"
                 aria-hidden="true"
               >
                 <path
                   d="M3 14c30-9 55-9 80-2s50 8 75-1 52-9 78-1 40 6 61-3"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="5"
+                  strokeWidth="4"
                   strokeLinecap="round"
                 />
               </svg>
             </span>
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-paper/75">
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-paper/70">
             RGPT is a coding buddy that answers in Hinglish. Paste an error, ask it to explain a concept or send a
             screenshot. It runs on Google Gemini, and your chats are saved when you sign in.
           </p>
@@ -127,13 +123,13 @@ export default function LoginPage() {
                 text="continue_with"
               />
             )}
-            <span className="font-mono text-xs text-paper/50">free demo · no setup</span>
+            <span className="text-sm text-muted">Free demo, no setup</span>
           </div>
 
           {error && (
             <p
               role="alert"
-              className="mt-4 flex max-w-md items-start gap-2 rounded-lg border border-chili/50 bg-chili/10 px-3 py-2 text-sm text-paper"
+              className="mt-4 flex max-w-md items-start gap-2 rounded-2xl border border-chili/40 bg-chili/10 px-3.5 py-2.5 text-sm text-paper"
             >
               <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-chili" aria-hidden="true" />
               {error}
@@ -146,38 +142,36 @@ export default function LoginPage() {
         </section>
       </main>
 
-      <div className="overflow-hidden border-y-2 border-ink-4 bg-haldi py-3 text-ink" aria-hidden="true">
-        <div className="flex w-max animate-marquee gap-8 whitespace-nowrap font-mono text-sm font-semibold">
+      <div className="overflow-hidden border-y border-ink-4 py-3.5 text-paper/50" aria-hidden="true">
+        <div className="flex w-max animate-marquee gap-8 whitespace-nowrap text-sm">
           {[...phrases, ...phrases].map((phrase, i) => (
             <span key={i} className="flex items-center gap-8">
               {phrase}
-              <span className="text-chili">✱</span>
+              <span className="text-haldi/60">·</span>
             </span>
           ))}
         </div>
       </div>
 
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className="max-w-lg font-display text-3xl font-bold leading-tight tracking-tight">
-          What it's good at
-        </h2>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 className="max-w-lg text-3xl font-semibold leading-tight tracking-tight">What it's good at</h2>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <li
               key={feature.title}
-              className={`rounded-2xl border-2 border-ink p-5 transition-transform duration-300 [box-shadow:4px_4px_0_0_var(--color-ink-4)] hover:-translate-y-1 hover:rotate-0 ${feature.className}`}
+              className="rounded-3xl border border-ink-4 bg-ink-2 p-6 transition-colors duration-300 hover:bg-ink-3"
             >
-              <h3 className="font-display text-lg font-bold leading-snug">{feature.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed opacity-85">{feature.text}</p>
+              <h3 className="text-base font-semibold leading-snug">{feature.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{feature.text}</p>
             </li>
           ))}
         </ul>
       </section>
 
       <footer className="border-t border-ink-4">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 font-mono text-xs text-paper/60">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm text-muted">
           <p>Built by Ravi Kumar Gupta (EDWARD7780)</p>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="hover:text-haldi">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="transition hover:text-paper">
             GitHub
           </a>
         </div>

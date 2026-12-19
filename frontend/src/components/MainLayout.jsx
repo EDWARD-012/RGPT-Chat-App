@@ -88,7 +88,7 @@ export default function MainLayout() {
   return (
     <div className="flex h-dvh overflow-hidden bg-paper text-ink dark:bg-ink dark:text-paper">
       {isSidebarOpen && (
-        <div className="fixed inset-0 z-20 bg-ink/50 backdrop-blur-[2px] md:hidden" onClick={() => setIsSidebarOpen(false)} />
+        <div className="fixed inset-0 z-20 bg-ink/40 backdrop-blur-[2px] md:hidden" onClick={() => setIsSidebarOpen(false)} />
       )}
 
       <AppSidebar
@@ -108,7 +108,7 @@ export default function MainLayout() {
         {error && (
           <div
             role="alert"
-            className="flex items-center gap-2 border-b border-chili/40 bg-chili/10 px-4 py-2 text-sm"
+            className="mx-3 flex items-center gap-2 rounded-2xl border border-chili/40 bg-chili/10 px-4 py-2 text-sm"
           >
             <CircleAlert className="h-4 w-4 shrink-0 text-chili" aria-hidden="true" />
             <span className="flex-1">{error}</span>
